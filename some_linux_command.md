@@ -220,3 +220,31 @@ The list of things the loop is to process (in our case, the words `gif, jpg, and
 The variable that keeps track of which thing the loop is currently processing (in our case, `filetype`).
 The body of the loop that does the processing (in our case, echo $filetype).
 Notice that the body uses `$filetype` to get the variable's value instead of just filetype, just like it does with any other shell variable. Also notice where the semi-colons go: the first one comes between the list and the keyword `do`, and the second comes between the body and the keyword `done`.
+
+# How can I repeat a command once for each file?
+You can always type in the names of the files you want to process when writing the loop, but it's usually better to use wildcards. Try running this loop in the console:
+
+`for filename in seasonal/*.csv; do echo $filename; done`    
+It prints:
+
+> `seasonal/autumn.csv`  
+> `seasonal/spring.csv`  
+> `seasonal/summer.csv`  
+> `seasonal/winter.csv` 
+ 
+because the shell expands `seasonal/*.csv` to be a list of four filenames before it runs the loop.
+
+# How can I do many things in a single loop?
+The loops you have seen so far all have a single command or pipeline in their body, but a loop can contain any number of commands. To tell the shell where one ends and the next begins, you must separate them with semi-colons:
+
+`for f in seasonal/*.csv; do echo $f; head -n 2 $f | tail -n 1; done`  
+
+> `seasonal/autumn.csv`  
+> `2017-01-05,canine`  
+> `seasonal/spring.csv`  
+> `2017-01-25,wisdom`  
+> `seasonal/summer.csv`  
+> `2017-01-11,canine`  
+> `seasonal/winter.csv`  
+> `2017-01-03,bicuspid`  
+
