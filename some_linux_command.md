@@ -129,3 +129,16 @@ Note: it's considered good style to put all flags before any filenames, so in th
 One of the biggest advantages of using the shell is that it makes it easy for you to do things over again. If you run some commands, you can then press the up-arrow key to cycle back through them. You can also use the left and right arrow keys and the delete key to edit them. Pressing return will then run the modified command.
 
 Even better, history will print a list of commands you have run recently. Each one is preceded by a serial number to make it easy to re-run particular commands: just type `!55` to re-run the 55th command in your history (if you have that many). You can also re-run a command by typing an exclamation mark followed by the command's name, such as `!head` or `!cut`, which will re-run the most recent use of that command.
+
+# What's a better way to combine commands?
+Using redirection to combine commands has two drawbacks:
+
+It leaves a lot of intermediate files lying around (like top.csv).
+The commands to produce your final result are scattered across several lines of history.
+The shell provides another tool that solves both of these problems at once called a pipe. Once again, start by running head:
+
+`head -n 5 seasonal/summer.csv`  
+Instead of sending head's output to a file, add a vertical bar and the tail command without a filename:
+
+`head -n 5 seasonal/summer.csv | tail -n 3`  
+The pipe symbol tells the shell to use the output of the command on the left as the input to the command on the right.
