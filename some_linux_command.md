@@ -197,3 +197,10 @@ but if it contains:
 > `2017-08-03`
 
 then `uniq` will print all four lines. The reason is that `uniq` is built to work with very large files. In order to remove non-adjacent lines from a file, it would have to keep the whole file in memory (or at least, all the unique lines seen so far). By only removing adjacent duplicates, it only has to keep the most recent unique line in memory.
+
+# How else does the shell store information?
+The other kind of variable is called a shell variable, which is like a local variable in a programming language.
+
+To create a shell variable, you simply assign a value to a name:
+> `training=seasonal/summer.csv`  
+without any spaces before or after the = sign.
