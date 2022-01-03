@@ -1,0 +1,62 @@
+# Extract and edit using Bash scripts
+Continuing your work for the Bulgarian soccer league - you need to do some editing on the data you have. Several teams have changed their names so you need to do some replacements.
+
+You will need to create a Bash script that makes use of `sed` to change the required team names.
+
+> * `sed` has the format `s/pattern/change/g` where the pattern is replaced with change.  
+> * Piping uses the `>` operator.  
+> * Running a Bash script is done using the command bash `script.sh`.
+
+# Arguments
+
+Echo the first and second ARGV arguments  
+`echo $1`  
+`echo $2`  
+
+Echo out the entire ARGV array  
+`echo $@`  
+
+Echo out the size of ARGV  
+`echo $#`  
+
+# Examples:
+## Temperature calculator
+> `# Get first ARGV into variable`  
+> `temp_f=`  
+
+> `# Subtract 32`  
+> `temp_f2=$(echo "scale=2; $temp_f - 32" | bc)`  
+
+> `# Multiply by 5/9`  
+> `temp_c=$(echo "scale=2; $temp_f2 * 5 / 9" | bc)`  
+
+> `# Print the celsius temp`  
+> `echo $temp_c`  
+
+## Arrays:
+### Array  
+> ` capital_cities=("Sydney" "Albany" "Paris")`  
+
+> ` Print out the entire array`  
+> ` echo ${capital_cities[@]}`  
+
+> ` Print out the array length`  
+> ` echo ${#capital_cities[@]}`  
+
+### Associative array
+> `declare -A model_metrics`
+
+Add the key-value pairs   
+> ` model_metrics["model_accuracy"]=98`  
+>  `model_metrics[model_name]="knn"`  
+>  `model_metrics[model_f1]=0.82`  
+
+### Declare associative array with key-value pairs on one line
+`declare -A model_metrics=([model_accuracy]=98 [model_name]="knn" [model_f1]=0.82)`
+
+Print out the entire array  
+`echo ${model_metrics[@]}`  
+
+Print out just the keys  
+`echo ${!model_metrics[@]}`  
+
