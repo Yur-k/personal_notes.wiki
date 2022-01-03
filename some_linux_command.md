@@ -248,3 +248,19 @@ The loops you have seen so far all have a single command or pipeline in their bo
 > `seasonal/winter.csv`  
 > `2017-01-03,bicuspid`  
 
+# How can I edit a file?
+Unix has a bewildering variety of text editors. For this course, we will use a simple one called Nano. If you type nano filename, it will open filename for editing (or create it if it doesn't already exist). You can move around with the arrow keys, delete characters using backspace, and do other operations with control-key combinations:
+
+> `Ctrl + K': delete a line.  
+> `Ctrl + U': un-delete a line.  
+> `Ctrl + O': save the file ('O' stands for 'output'). You will also need to press Enter to confirm the filename!  
+> `Ctrl + X': exit the editor.  
+
+# How can I record what I just did?
+When you are doing a complex analysis, you will often want to keep a record of the commands you used. You can do this with the tools you have already seen:
+  
+> 1. Run history.  
+> 2. Pipe its output to tail -n 10 (or however many recent steps you want to save).  
+> 3. Redirect that to a file called something like figure-5.history.  
+
+This is better than writing things down in a lab notebook because it is guaranteed not to miss any steps. It also illustrates the central idea of the shell: simple tools that produce and consume lines of text can be combined in a wide variety of ways to solve a broad range of problems.
