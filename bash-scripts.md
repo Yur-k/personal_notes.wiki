@@ -76,3 +76,30 @@ Conditionally move into bad_models folder
 > `if [ $accuracy -lt 90 ]; then`  
 >     `mv  bad_models/`  
 > `fi`  
+
+# for loop
+
+Create a FOR statement on files in directory
+
+> `for file in robs_files/*.py`  
+> `do  `  
+>     `Create IF statement using grep`  
+>     `if grep -w 'RandomForestClassifier' $file ; then`  
+>         `Move wanted files to to_keep/ folder`  
+>         `mv $file to_keep/`  
+>     `fi`  
+> `done`  
+
+# Case
+> `Create a CASE statement matching the first ARGV element`  
+> `case  in`  
+>   `# Match on all weekdays`  
+>   `Monday|Tuesday|Wednesday|Thursday|Friday)`  
+>   `echo "It is a Weekday!";;`  
+>   `# Match on all weekend days`  
+>   `Saturday|Sunday)`  
+>   `echo "It is a Weekend!";;`  
+>   `# Create a default`   
+>   `*)`  
+>   `echo "Not a day!";;`  
+> `esac`  
