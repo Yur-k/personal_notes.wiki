@@ -60,3 +60,19 @@ Print out the entire array
 Print out just the keys  
 `echo ${!model_metrics[@]}`  
 
+# If
+Extract Accuracy from first ARGV element
+
+> `accuracy=$(grep Accuracy  | sed 's/.* //')`  
+
+Conditionally move into good_models folder
+
+> `if [ $accuracy -ge 90 ]; then`  
+>     `mv  good_models/`  
+> `fi`  
+
+Conditionally move into bad_models folder
+
+> `if [ $accuracy -lt 90 ]; then`  
+>     `mv  bad_models/`  
+> `fi`  
